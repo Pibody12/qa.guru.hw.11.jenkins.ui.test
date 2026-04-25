@@ -8,7 +8,6 @@ repositories {
 }
 
 def selenideVersion = "7.14.0",
-    allureVersion = "2.38.1",
     junitVersion = "5.10.1",
         slf4jVersion = "2.0.17"
 
