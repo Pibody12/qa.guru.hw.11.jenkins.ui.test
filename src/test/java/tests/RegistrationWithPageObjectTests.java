@@ -1,9 +1,6 @@
 package tests;
 
-import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.Story;
-import io.qameta.allure.selenide.AllureSelenide;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,9 +16,10 @@ public class RegistrationWithPageObjectTests extends TestBase {
     @DisplayName("Успешная регистрация")
     void successfulRegistrationTest() {
 
-        step("Открываем страницу с регистрацией", () ->
-            registrationPage.openPage()
-        );
+        step("Открываем страницу с регистрацией", () -> {
+            registrationPage.openPage();
+        });
+
         step("Заполняем форму", () -> {
             registrationPage
                 .setFirstName("Alex")
@@ -52,8 +50,9 @@ public class RegistrationWithPageObjectTests extends TestBase {
     @DisplayName("Неудачная регистрация")
     void brokenRegistrationTest() {
 
-        step("Открываем страницу с регистрацией", () ->
-                registrationPage.openPage());
+        step("Открываем страницу с регистрацией", () -> {
+            registrationPage.openPage();
+        });
 
         step("Заполняем форму", () -> {
             registrationPage
