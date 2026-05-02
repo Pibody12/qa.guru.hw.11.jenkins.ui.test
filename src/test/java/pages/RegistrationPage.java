@@ -139,7 +139,7 @@ public class RegistrationPage {
         return this;
     }
 
-    @Step("Убедитесь, что поле \"{key}\" содерджит результат \"{value}\"")
+    @Step("Проверяем, что поле \"{key}\" содерджит результат \"{value}\"")
     public RegistrationPage checkResult(String key, String value) {
         $(".table-responsive").$(byText(key)).parent()
                 .shouldHave(text(value));
