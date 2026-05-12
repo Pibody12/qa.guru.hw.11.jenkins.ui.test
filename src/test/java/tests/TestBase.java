@@ -19,11 +19,10 @@ public class TestBase {
     RegistrationPage registrationPage = new RegistrationPage();
 
     @BeforeAll
-    static void beforeAll() {
+    static void setupSelenideConfig() {
         Configuration.baseUrl = "https://demoqa.com";
         Configuration.browserSize = "1920x1080";
-//        Configuration.browser = "chrome";
-//        Configuration.browserVersion = "128.0";
+        Configuration.browser = "chrome";
 
         DesiredCapabilities capabilities = new DesiredCapabilities();
         capabilities.setCapability("selenoid:options", Map.<String, Object>of(
@@ -35,7 +34,7 @@ public class TestBase {
     }
 
     @BeforeEach
-    public void beforeEach() {
+    public void addListener() {
         SelenideLogger.addListener("allure", new AllureSelenide());
     }
 
